@@ -1,0 +1,33 @@
+package com.auladevsuperior.dscommerce.tests;
+
+import com.auladevsuperior.dscommerce.entities.Role;
+import com.auladevsuperior.dscommerce.entities.User;
+
+import java.time.LocalDate;
+
+public class UserFactory {
+
+   public static User createClientUser(){
+      User user = new User(1L, "Maria", "maria@gmail.com", "988888889", LocalDate.parse("2001-07-25"),"$2a$10$eACCYoNOHEqXve8aIWT8Nu3PkMXWBaOxJ9aORUYzfMQCbVBIhZ8tG");
+      User.addRole(new Role(1L, "ROLE_CLIENT"));
+      return user;
+   }
+
+   public static User createAdminUser(){
+      User user = new User(2L, "Alex", "alex@gmail.com", "977777777", LocalDate.parse("1987-12-13"),"$2a$10$eACCYoNOHEqXve8aIWT8Nu3PkMXWBaOxJ9aORUYzfMQCbVBIhZ8tG");
+      User.addRole(new Role(2L, "ROLE_ADMIN"));
+      return user;
+   }
+
+   public static User createCustomClientUser(Long id, String username){
+      User user = new User(1L, "Maria", username, "988888889", LocalDate.parse("2001-07-25"),"$2a$10$eACCYoNOHEqXve8aIWT8Nu3PkMXWBaOxJ9aORUYzfMQCbVBIhZ8tG");
+      User.addRole(new Role(1L, "ROLE_CLIENT"));
+      return user;
+   }
+
+   public static User createCustomAdminUser(Long id, String username){
+      User user = new User(2L, "Alex", username, "977777777", LocalDate.parse("1987-12-13"),"$2a$10$eACCYoNOHEqXve8aIWT8Nu3PkMXWBaOxJ9aORUYzfMQCbVBIhZ8tG");
+      User.addRole(new Role(2L, "ROLE_ADMIN"));
+      return user;
+   }
+}

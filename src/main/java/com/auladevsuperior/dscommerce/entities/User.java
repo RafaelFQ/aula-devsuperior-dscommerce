@@ -30,7 +30,7 @@ public class User implements UserDetails {
     @JoinTable(name = "tb_user_role",
             joinColumns = @JoinColumn(name = "user_id"),
             inverseJoinColumns = @JoinColumn(name = "role_id"))
-    private Set<Role> roles = new HashSet<>();
+    private static Set<Role> roles = new HashSet<>();
 
     public User() {
     }
@@ -130,7 +130,7 @@ public class User implements UserDetails {
         return roles;
     }
 
-    public void addRole(Role role){
+    public static void addRole(Role role){
         roles.add(role);
     }
 
